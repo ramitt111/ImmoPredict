@@ -1,0 +1,4 @@
+area_m2,bedrooms,bathrooms,age_years,floor,distance_center_km,city,property_type,parking,elevator
+110,3,2,8,2,5.5,Tunis,Appartement,Oui,Oui
+80,2,1,15,1,9.0,Sousse,Appartement,Non,Non
+180,4,2,5,0,4.0,Nabeul,Maison,Oui,Non
