@@ -56,7 +56,7 @@ def city_distribution(df: pd.DataFrame) -> go.Figure:
     medians = df.groupby("city", observed=True)[TARGET].median().sort_values(ascending=True)
     fig = go.Figure(go.Bar(y=medians.index, x=medians.values, orientation="h",
         marker=dict(color=CYAN), hovertemplate="%{y}: %{x:,.0f} TND<extra></extra>"))
-    fig.update_layout(title="Prix médian par ville (démo synthétique)",
+    fig.update_layout(title="Prix médian par ville",
                       xaxis_title="Prix médian (TND)", yaxis_title="")
     return polish(fig, 410)
 

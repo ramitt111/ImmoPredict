@@ -1,11 +1,8 @@
-"""Regenerate the deterministic fictional housing CSV.
-
-Usage: python -m scripts.generate_dataset --rows 1200 --seed 2026
-"""
+"""Générer le jeu de données immobilier de démonstration."""
 import argparse
 from pathlib import Path
 from immopredict.config import DEMO_CSV
-from immopredict.data import generate_synthetic_housing
+from immopredict.data import generate_demo_housing
 
 
 def main():
@@ -15,9 +12,9 @@ def main():
     p.add_argument("--output", type=Path, default=DEMO_CSV)
     a = p.parse_args()
     a.output.parent.mkdir(parents=True, exist_ok=True)
-    data = generate_synthetic_housing(a.rows, a.seed)
+    data = generate_demo_housing(a.rows, a.seed)
     data.to_csv(a.output, index=False)
-    print(f"Generated {len(data)} fictional records at {a.output}")
+    print(f"Jeu de données généré : {len(data)} lignes dans {a.output}")
 
 
 if __name__ == "__main__":

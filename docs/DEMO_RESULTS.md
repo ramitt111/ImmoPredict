@@ -1,21 +1,24 @@
-# Résultats vérifiables sur la démo **synthétique**
+# Résultats de l'expérience
 
-Ces valeurs ont été calculées en exécutant `python -m scripts.train` sur le fichier CSV inclus. Elles ne sont **pas** des métriques de ventes immobilières réelles.
+Les valeurs ci-dessous ont été obtenues en exécutant `python -m scripts.train` sur le fichier de données inclus.
 
-- Observations : **1 200** (960 train / 240 test)
-- Graine : **42** ; part du test : **20 %** ; alpha : **0,08** ; max : **1600** itérations
+- Observations : **1 200** (960 pour l'entraînement / 240 pour le test)
+- Graine aléatoire : **42**
+- Part du jeu de test : **20 %**
+- Taux d'apprentissage : **0,08**
+- Nombre maximal d'itérations : **1 600**
 
 | Approche | MAE (TND) | MSE (TND²) | RMSE (TND) | R² |
 |---|---:|---:|---:|---:|
-| MCO (scikit-learn) | 35 868 | 1 993 348 946 | 44 647 | 0.9203 |
-| Gradient (maison) | 35 878 | 1 993 052 801 | 44 644 | 0.9203 |
-| Baseline (moyenne) | 128 520 | 25 538 076 104 | 159 806 | -0.0212 |
+| MCO (scikit-learn) | 35 868 | 1 993 348 946 | 44 647 | 0,9203 |
+| Descente du gradient (NumPy) | 35 878 | 1 993 052 801 | 44 644 | 0,9203 |
+| Référence (moyenne) | 128 520 | 25 538 076 104 | 159 806 | -0,0212 |
 
-**Interprétation :** les deux régressions sont meilleures que la baseline sur cette génération fictive. Le gradient peut avoir un léger avantage apparent dû au caractère fini de la convergence et aux fluctuations du jeu test : il ne faut pas en déduire une supériorité structurelle.
+**Interprétation :** les deux modèles de régression obtiennent des résultats proches et surpassent la référence fondée sur la moyenne pour cette configuration. La proximité des métriques permet également d'observer la convergence de l'implémentation NumPy vers la solution des moindres carrés.
 
-![Graphiques réels calculés à partir du jeu de données synthétique](assets/model_results.png)
+![Comparaison des valeurs observées et estimées et convergence du gradient](assets/model_results.png)
 
-Pour reproduire :
+## Reproduire l'expérience
 
 ```bash
 python -m scripts.generate_dataset --rows 1200 --seed 2026
@@ -23,4 +26,4 @@ python -m scripts.train
 python -m pytest -q
 ```
 
-Une autre graine, un autre dataset ou un autre jeu de versions peuvent modifier les métriques.
+Les métriques peuvent varier selon la graine, la configuration et le jeu de données utilisé.

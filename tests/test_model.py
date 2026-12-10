@@ -2,13 +2,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from immopredict.data import generate_synthetic_housing
+from immopredict.data import generate_demo_housing
 from immopredict.model import GradientDescentRegressor, fit_experiment
 
 
 @pytest.fixture(scope="module")
 def experiment():
-    return fit_experiment(generate_synthetic_housing(650,2026), max_iter=1200)
+    return fit_experiment(generate_demo_housing(650,2026), max_iter=1200)
 
 
 def test_models_beat_mean_baseline(experiment):
@@ -46,7 +46,7 @@ def test_coefficients_length(experiment):
 
 
 def test_stable_test_split():
-    d = generate_synthetic_housing(100,42)
+    d = generate_demo_housing(100,42)
     a = fit_experiment(d,seed=42,max_iter=200)
     b = fit_experiment(d,seed=42,max_iter=200)
     np.testing.assert_allclose(a.y_test,b.y_test)
@@ -54,7 +54,7 @@ def test_stable_test_split():
 
 
 def test_train_only_imputation():
-    d = generate_synthetic_housing(200,100)
+    d = generate_demo_housing(200,100)
     # Inject missing values in both train/test; must fit without error.
     d.loc[:16,"area_m2"] = np.nan
     d.loc[25:30,"city"] = None

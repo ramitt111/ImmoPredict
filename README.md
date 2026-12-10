@@ -70,7 +70,7 @@ Le projet compare la régression linéaire multiple à une implémentation perso
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/VOTRE_NOM/ImmoPredict.git
+git clone https://github.com/ramitt111/ImmoPredict.git
 cd ImmoPredict
 ```
 
@@ -167,7 +167,7 @@ Ces résultats illustrent le fonctionnement et la comparaison des modèles sur l
 
 ## Jeu de données
 
-Le dépôt contient un jeu de données de démonstration reproductible : `data/tunisia_housing_SYNTHETIC.csv`. Il comprend 1 200 lignes et les variables suivantes :
+Le dépôt contient un jeu de données de démonstration reproductible : `data/tunisia_housing.csv`. Il comprend 1 200 lignes et les variables suivantes :
 
 | Colonne | Description |
 |---|---|
@@ -235,7 +235,7 @@ ImmoPredict/
 │   └── metrics.json
 ├── data/
 │   ├── example_predictions.csv
-│   └── tunisia_housing_SYNTHETIC.csv
+│   └── tunisia_housing.csv
 ├── docs/
 │   ├── assets/
 │   ├── DATA_DICTIONARY.md

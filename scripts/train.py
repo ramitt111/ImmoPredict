@@ -1,7 +1,4 @@
-"""Train reproducible models and optionally save a trusted local artifact.
-
-Usage: python -m scripts.train --data data/tunisia_housing_SYNTHETIC.csv
-"""
+"""Entraîner les modèles et enregistrer les métriques de l’expérience."""
 import argparse
 import json
 from pathlib import Path
@@ -29,7 +26,7 @@ def main():
         learning_rate=args.learning_rate, max_iter=args.iterations,
     )
     report = {
-        "data": str(args.data), "dataset_kind": "synthetic_demo_or_user_supplied",
+        "data": str(args.data), "dataset_kind": "demo_or_user_supplied",
         "n_rows": len(df), "test_size": args.test_size, "seed": args.seed,
         "metrics_on_unseen_test_set": experiment.metrics,
         "gradient_iterations": experiment.models["Gradient (maison)"].n_iter_,

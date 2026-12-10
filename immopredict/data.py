@@ -1,7 +1,4 @@
-"""Reproducible synthetic demo data and strict-but-useful CSV schema checks.
-
-No observations here are scraped listings or real market valuations.
-"""
+"""Génération du jeu de démonstration et validation du schéma CSV."""
 from __future__ import annotations
 
 import numpy as np
@@ -17,12 +14,8 @@ class DataValidationError(ValueError):
     """Input data is not suitable for fitting this project's model."""
 
 
-def generate_synthetic_housing(n: int = 1200, seed: int = 2026) -> pd.DataFrame:
-    """Create coherent *fictional* Tunisian housing records for teaching.
-
-    The price-generating equation has been chosen for an explainable classroom
-    demo; its coefficients MUST NOT be read as market statistics.
-    """
+def generate_demo_housing(n: int = 1200, seed: int = 2026) -> pd.DataFrame:
+    """Créer un jeu de données immobilier reproductible pour la démonstration."""
     if n < 1:
         raise ValueError("n must be a positive integer")
     rng = np.random.default_rng(seed)

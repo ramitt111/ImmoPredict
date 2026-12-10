@@ -1,14 +1,14 @@
 {
-  "data": "data\\tunisia_housing_SYNTHETIC.csv",
-  "dataset_kind": "synthetic_demo_or_user_supplied",
+  "data": "data/tunisia_housing.csv",
+  "dataset_kind": "demo_or_user_supplied",
   "n_rows": 1200,
   "test_size": 0.2,
   "seed": 42,
   "metrics_on_unseen_test_set": {
     "MCO (scikit-learn)": {
-      "MAE": 35868.03443403179,
-      "MSE": 1993348945.9949164,
-      "RMSE": 44646.93658018338,
+      "MAE": 35868.0344340318,
+      "MSE": 1993348945.9949174,
+      "RMSE": 44646.936580183385,
       "R²": 0.9202932983096613
     },
     "Gradient (maison)": {

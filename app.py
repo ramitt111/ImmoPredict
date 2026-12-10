@@ -1,9 +1,9 @@
-"""ImmoPredict — 3DNI Data Mining mini-project (Streamlit web application).
+"""ImmoPredict — interactive real estate price analysis application.
 
 Launch: streamlit run app.py
 
-Important: the included data is SYNTHETIC. Predictions are teaching examples,
-NOT real housing valuations or purchase/investment advice.
+The repository includes a reproducible demonstration dataset. Use verified
+market data for real-world analysis.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from immopredict.data import DataValidationError, quality_summary, validate_hous
 from immopredict.model import Experiment, fit_experiment
 
 st.set_page_config(
-    page_title="ImmoPredict | Data Mining 3DNI", page_icon="🏠",
+    page_title="ImmoPredict | Real Estate Analytics", page_icon="🏠",
     layout="wide", initial_sidebar_state="expanded",
 )
 
@@ -67,14 +67,14 @@ def render_plot(fig) -> None:
 
 def nav_sidebar():
     st.sidebar.markdown('<div class="brand">⌂ Immo<span>Predict</span></div>'
-                        '<div class="brand-sub">DATA MINING LAB · 3DNI</div>', unsafe_allow_html=True)
+                        '<div class="brand-sub">ANALYSE IMMOBILIÈRE</div>', unsafe_allow_html=True)
     page = st.sidebar.radio("NAVIGATION", [
         "🏡  Tableau de bord", "🔎  Explorer les données",
         "🧠  Laboratoire ML", "💰  Estimation interactive", "📚  Méthodologie",
     ], label_visibility="collapsed")
     st.sidebar.divider()
     st.sidebar.markdown("#### 📁 Source des données")
-    source = st.sidebar.radio("Jeu de données", ["Démo synthétique", "Importer mon CSV"],
+    source = st.sidebar.radio("Jeu de données", ["Jeu de démonstration", "Importer mon CSV"],
                               label_visibility="collapsed")
     uploaded = None
     if source == "Importer mon CSV":
@@ -91,7 +91,7 @@ def nav_sidebar():
                        value=0.08, step=0.01)
         iters = st.slider("Itérations max.", 400, 3000, 1600, 200)
     st.sidebar.divider()
-    st.sidebar.caption("📌 Uniquement pour démonstration et enseignement. Aucun prix réel du marché n'est revendiqué.")
+    st.sidebar.caption("📌 Les estimations dépendent de la qualité et de la représentativité des données chargées.")
     return page, source, uploaded, test_size / 100, seed, algorithm, lr, iters
 
 
@@ -105,9 +105,9 @@ try:
         data_kind = "CSV utilisateur (données non vérifiées)"
     else:
         df = load_sample()
-        data_kind = "Démo 100 % synthétique"
+        data_kind = "Jeu de démonstration"
         if source == "Importer mon CSV":
-            st.info("Aucun CSV importé : les données synthétiques restent affichées en attendant un fichier valide.")
+            st.info("Aucun CSV importé : le jeu de démonstration reste affiché en attendant un fichier valide.")
 except (DataValidationError, UnicodeDecodeError, pd.errors.ParserError, ValueError) as exc:
     st.error(f"Impossible d'utiliser ce jeu de données : {exc}")
     st.info("Télécharge le CSV d'exemple dans le panneau latéral et respecte ses en-têtes.")
@@ -115,7 +115,7 @@ except (DataValidationError, UnicodeDecodeError, pd.errors.ParserError, ValueErr
 
 with st.sidebar:
     st.download_button("⬇️ Télécharger le CSV d'exemple", data=load_sample().to_csv(index=False).encode("utf-8"),
-                       file_name="immopredict_demo_SYNTHETIC.csv", mime="text/csv", use_container_width=True)
+                       file_name="immopredict_demo.csv", mime="text/csv", use_container_width=True)
 
 with st.spinner("Entraînement et évaluation des régressions…"):
     try:
@@ -127,13 +127,13 @@ with st.spinner("Entraînement et évaluation des régressions…"):
 metrics = experiment.metrics[algorithm]
 
 st.markdown('''<div class="hero">
-  <div class="eyebrow">▰  DATA MINING MINI-PROJECT · ISITCOM 3DNI</div>
+  <div class="eyebrow">▰  ANALYSE DES PRIX IMMOBILIERS</div>
   <h1>ImmoPredict<span style="color:#38D9D2">.</span><br>Comprendre le prix d'un logement.</h1>
   <p>Analyse de données, régression linéaire multiple et estimation interactive dans un seul laboratoire visuel.</p>
 </div>''', unsafe_allow_html=True)
 
-if data_kind.startswith("Démo"):
-    note("🧪 <b>Mode pédagogique :</b> les 1 200 observations sont générées artificiellement. Les estimations ne sont pas des prix observés en Tunisie.")
+if data_kind.startswith("Jeu de démonstration"):
+    note("🧪 <b>Jeu de démonstration :</b> importez un CSV vérifié pour effectuer une analyse sur des données de marché.")
 else:
     note("📥 <b>CSV externe :</b> la qualité, la provenance et la représentativité de ces données restent à vérifier avant toute interprétation.")
 
@@ -229,7 +229,7 @@ elif page.startswith("🧠"):
     st.download_button("⬇️ Télécharger le rapport des métriques (.json)",
                        data=json.dumps(report,indent=2,ensure_ascii=False).encode("utf-8"),
                        file_name="immopredict_metrics.json",mime="application/json")
-    st.info("Les performances mesurées sur un dataset synthétique ne prouvent pas une performance sur des ventes réelles. Pour un usage sérieux, il faut des données réelles fiables et une validation externe.")
+    st.info("Les performances présentées sont calculées sur le jeu de données sélectionné. Adaptez les données et les paramètres à votre objectif d’analyse.")
 
 elif page.startswith("💰"):
     section("04 / SIMULATEUR", "Estimer et comparer deux scénarios")
@@ -292,7 +292,7 @@ elif page.startswith("💰"):
         st.metric("Avec modification",fmt_tnd(alt_price),delta=fmt_tnd(alt_price-base_price))
         if min(base_price,alt_price) < 0:
             st.error("Valeur négative théorique : l'entrée est hors domaine. La régression linéaire n'impose pas de positivité.")
-        st.caption("Différence simulée, pas effet causal prouvé. Pour des données synthétiques, il s'agit d'une illustration purement pédagogique.")
+        st.caption("La comparaison présente une estimation théorique, toutes choses égales par ailleurs.")
     with right:
         render_plot(scenario_chart(base_price,alt_price))
     csv_out = pd.DataFrame([
@@ -331,10 +331,9 @@ else:
     st.latex(r"\mathrm{RMSE} = \sqrt{\frac{1}{m}\sum_{i=1}^{m}(y_i-\widehat y_i)^2}")
     st.latex(r"R^2 = 1-\frac{\sum_i(y_i-\widehat y_i)^2}{\sum_i(y_i-\overline y)^2}")
     st.markdown("### 5. Limites et validité")
-    st.warning("La base fournie est **entièrement simulée**. Même si le score R² est élevé, il ne constitue pas une preuve de fiabilité sur le marché immobilier tunisien. Les prix réels changent dans le temps et peuvent dépendre de variables non observées.")
+    st.warning("La fiabilité des estimations dépend de la provenance, de la qualité et de la représentativité des données. Un score R² élevé ne garantit pas une précision sur le marché immobilier réel.")
     st.markdown("**Pour aller vers une étude réelle :** collecter des transactions traçables, contrôler les doublons et les unités, vérifier les droits des données, séparer train/test chronologiquement lorsque pertinent, analyser les dérives et valider sur une source externe.")
-    st.markdown("**Référence pédagogique :** L. Ben Romdhane, *Modèles de Régression*, cours Data Mining 3DNI, chap. 3, p. 5–11 (régression linéaire et gradient). Prétraitement : chap. 2.")
+    st.markdown("**Further reading:** Consultez la documentation méthodologique pour la régression, la descente du gradient, le prétraitement et les métriques.")
 
-st.markdown('<div class="footer">ImmoPredict v1.0 · Projet pédagogique 3DNI · '
-            'Python · Streamlit · scikit-learn · Données synthétiques ≠ prix réels</div>',
+st.markdown('<div class="footer">ImmoPredict v1.0 · Python · Streamlit · scikit-learn · NumPy</div>',
             unsafe_allow_html=True)

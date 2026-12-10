@@ -2,7 +2,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEMO_CSV = ROOT / "data" / "tunisia_housing_SYNTHETIC.csv"
+DEMO_CSV = ROOT / "data" / "tunisia_housing.csv"
 TARGET = "price_tnd"
 NUMERIC_FEATURES = (
     "area_m2", "bedrooms", "bathrooms", "age_years", "floor", "distance_center_km"
