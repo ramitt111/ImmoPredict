@@ -1,88 +1,84 @@
 <p align="center">
-  <img src="docs/assets/hero-banner.png" alt="ImmoPredict — Data Mining 3DNI" width="100%">
+  <img src="docs/assets/hero-banner.png" alt="ImmoPredict — Real Estate Price Prediction" width="100%">
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/Streamlit-Application-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
-  <img src="https://img.shields.io/badge/ML-R%C3%A9gression%20lin%C3%A9aire-805AD5" alt="Régression linéaire">
+  <img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
   <img src="https://img.shields.io/badge/NumPy-Gradient%20Descent-4DABCF?logo=numpy&logoColor=white" alt="NumPy">
   <img src="https://img.shields.io/badge/Tests-19%20passed-2EA44F" alt="19 tests passed">
   <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License">
 </p>
 
-<h3 align="center">Une application interactive pour explorer, entraîner et comparer des modèles de régression immobilière.</h3>
+<h3 align="center">An interactive application to explore housing data, train regression models, and estimate property prices.</h3>
 
 <p align="center">
-  <strong>Mini-projet Data Mining · 3DNI · 2026</strong><br>
-  Interface en français · Python · Streamlit · scikit-learn · NumPy · Plotly
+  Python · Streamlit · scikit-learn · NumPy · Pandas · Plotly
 </p>
-
-> [!WARNING]
-> **Données 100 % synthétiques.** Le jeu fourni contient 1 200 observations générées artificiellement. Les scores présentés mesurent uniquement la capacité des modèles à apprendre cette simulation. Ils ne décrivent pas le marché immobilier tunisien et ne doivent pas être utilisés pour estimer un vrai bien, prendre une décision financière ou conseiller un achat.
 
 ---
 
-## ✨ Aperçu
+## Overview
+
+**ImmoPredict** is an interactive machine learning application for exploring housing data and estimating property prices from features such as area, number of bedrooms, property age, location, property type, and amenities.
+
+The project compares multiple linear regression with a custom batch gradient descent implementation built with NumPy. It also includes data exploration, model diagnostics, and an interactive prediction interface.
+
+## Preview
 
 <p align="center">
-  <img src="docs/assets/data-overview.png" alt="Aperçu du jeu de données synthétique" width="100%">
+  <img src="docs/assets/data-overview.png" alt="Housing data overview" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/assets/model_results.png" alt="Résultats de régression et convergence du gradient" width="100%">
+  <img src="docs/assets/model_results.png" alt="Model performance and gradient descent convergence" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/assets/ml-pipeline.png" alt="Pipeline de traitement et de modélisation" width="100%">
+  <img src="docs/assets/ml-pipeline.png" alt="Machine learning pipeline" width="100%">
 </p>
 
-<sub>Les visuels ci-dessus sont des graphiques et illustrations générés à partir du projet. Ils ne sont pas des captures d'écran de l'application Streamlit.</sub>
+*The repository includes a reproducible demonstration dataset. For real-world analysis, import a verified dataset using the documented CSV schema.*
 
-## 🎯 Objectif du projet
+## Features
 
-**Problématique :** peut-on estimer le prix théorique d'un logement à partir de plusieurs caractéristiques — surface, nombre de chambres, âge, ville, type de bien et équipements — au moyen d'un algorithme de Data Mining étudié en cours ?
-
-ImmoPredict traite ce problème comme une **régression linéaire multiple**. Le projet met en parallèle :
-
-- une régression par **moindres carrés ordinaires (MCO)** avec `scikit-learn` ;
-- une implémentation pédagogique de la **descente du gradient batch**, développée en NumPy ;
-- une baseline simple qui prédit la moyenne des prix du jeu d'entraînement.
-
-Le projet comprend également une interface web Streamlit, un explorateur de données, un laboratoire de comparaison et un simulateur de scénarios.
-
-## 🚀 Fonctionnalités
-
-| Espace | Fonctionnalités |
+| Section | Description |
 |---|---|
-| 🏡 **Tableau de bord** | Indicateurs clés, métriques du modèle, comparaison réel/prédit et répartition par ville |
-| 🔎 **Explorer les données** | Filtres, distributions, corrélations, valeurs manquantes, aperçu et export CSV |
-| 🧠 **Laboratoire ML** | Comparaison MCO / gradient / baseline, MAE, MSE, RMSE, R², résidus, convergence et coefficients |
-| 💰 **Estimation interactive** | Formulaire de caractéristiques, estimation théorique et scénarios alternatifs |
-| 📚 **Méthodologie** | Formulation mathématique, pipeline, métriques et limites d'interprétation |
-| 📥 **Import CSV** | Possibilité de charger un jeu de données respectant le schéma défini |
+| **Dashboard** | Key indicators, model metrics, actual-vs-predicted plots, and city-level summaries |
+| **Data Explorer** | Filters, distributions, correlations, missing-value analysis, previews, and CSV export |
+| **ML Lab** | Model comparison, MAE, MSE, RMSE, R², residual analysis, convergence, and coefficients |
+| **Interactive Estimator** | Enter property characteristics and generate price predictions |
+| **CSV Import** | Load a dataset that follows the documented schema |
+| **Methodology** | Review the regression model, training pipeline, metrics, and limitations |
 
-## 🧰 Technologies
+## Tech Stack
 
 - **Python 3.10+**
-- **Streamlit** — interface web interactive
-- **Pandas** — manipulation des données
-- **NumPy** — implémentation de la descente du gradient
-- **scikit-learn** — prétraitement et régression MCO
-- **Plotly** — visualisations interactives
-- **pytest** — tests automatisés
+- **Streamlit** — interactive web application
+- **Pandas** — data manipulation
+- **NumPy** — custom gradient descent implementation
+- **scikit-learn** — preprocessing and linear regression
+- **Plotly** — interactive charts
+- **pytest** — automated tests
 
-## ⚡ Installation et lancement
+## Getting Started
 
-### 1. Prérequis
+### Requirements
 
-- Python **3.10 ou supérieur**
+- Python 3.10 or newer
 - `pip`
-- Un terminal ouvert à la racine du dossier `ImmoPredict`
 
-### 2. Créer un environnement virtuel
+### 1. Clone the repository
 
-**Windows — PowerShell :**
+```bash
+git clone https://github.com/YOUR_USERNAME/ImmoPredict.git
+cd ImmoPredict
+```
+
+### 2. Create a virtual environment
+
+**Windows — PowerShell**
 
 ```powershell
 py -m venv .venv
@@ -91,14 +87,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Si l'activation PowerShell est bloquée, exécuter directement :
-
-```powershell
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-**Linux / macOS :**
+**Linux / macOS**
 
 ```bash
 python3 -m venv .venv
@@ -107,44 +96,44 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 3. Lancer l'application
+### 3. Run the application
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Ouvrir ensuite **http://localhost:8501** dans le navigateur.
+Open **http://localhost:8501** in your browser.
 
-La base de démonstration est incluse dans le dépôt. Aucune clé API ni aucun compte externe n'est nécessaire.
+No API key or external account is required.
 
-## 🧭 Utilisation
+## How to Use
 
-1. **Tableau de bord** — consulter les indicateurs et les premières visualisations.
-2. **Explorer les données** — filtrer les villes, examiner les distributions et les corrélations.
-3. **Laboratoire ML** — comparer les trois approches sur le même jeu de test.
-4. **Estimation interactive** — renseigner les caractéristiques d'un logement fictif et simuler une variation.
-5. **Méthodologie** — consulter les équations, les étapes de traitement et les limites scientifiques.
+1. Open the dashboard to review the main indicators.
+2. Explore the dataset and inspect distributions and correlations.
+3. Open the ML Lab to compare the regression approaches.
+4. Use the interactive estimator to enter property characteristics and generate a prediction.
+5. Import your own CSV file to run the workflow on another dataset.
 
-Dans la barre latérale, il est également possible de modifier la graine aléatoire, la proportion du jeu de test et les paramètres du gradient.
+## Machine Learning Approach
 
-## 🧠 Méthode de Data Mining
+### Multiple Linear Regression
 
-### Modèle de régression
-
-Pour une observation \(i\), le modèle s'écrit :
+The model estimates a continuous target from multiple input features:
 
 \[
 \widehat{y}_i = w_0 + \sum_{j=1}^{k} w_j x_{ij}
 \]
 
-Les paramètres sont estimés en minimisant l'erreur quadratique moyenne :
+The parameters are estimated by minimizing the mean squared error:
 
 \[
 \mathrm{MSE}(\mathbf{w}) =
 \frac{1}{n}\sum_{i=1}^{n}(y_i-\widehat{y}_i)^2
 \]
 
-La descente du gradient met à jour les paramètres de façon itérative :
+### Batch Gradient Descent
+
+The NumPy implementation iteratively updates the model parameters:
 
 \[
 w_j^{(t+1)} =
@@ -152,69 +141,69 @@ w_j^{(t)}-\alpha
 \frac{\partial \mathrm{MSE}}{\partial w_j}
 \]
 
-### Pipeline expérimental
+### Training Pipeline
 
-1. Validation du schéma CSV.
-2. Séparation reproductible des données en **80 % train / 20 % test** par défaut.
-3. Imputation des valeurs manquantes et standardisation des variables numériques.
-4. Imputation et encodage *one-hot* des variables catégorielles.
-5. Entraînement du modèle MCO et du gradient NumPy.
-6. Comparaison avec une baseline fondée sur la moyenne du train.
-7. Évaluation sur les observations du test, non utilisées pour ajuster le prétraitement.
+1. Validate the input CSV schema.
+2. Split the data into training and test sets.
+3. Impute missing numerical and categorical values.
+4. Standardize numerical features and one-hot encode categorical features.
+5. Train the scikit-learn regression model and the NumPy gradient descent model.
+6. Compare both models with a mean-value baseline.
+7. Evaluate performance on the held-out test set.
 
-**Point important :** les transformations sont ajustées sur le train uniquement, puis réutilisées sur le test et les nouvelles observations afin de limiter les fuites de données.
+Preprocessing is fitted on the training data and then applied to the test data to help prevent data leakage.
 
-Pour les détails mathématiques et les hypothèses, voir [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
+See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for more technical details.
 
-## 📊 Résultats de démonstration
+## Example Results
 
-Configuration reproduite avec le fichier inclus : **1 200 observations**, 960 pour l'entraînement et 240 pour le test, graine `42`, taux d'apprentissage `0.08` et 1 600 itérations.
+The following results are reproducible with the demonstration dataset and the default experiment configuration (random seed `42`, 80/20 train-test split, learning rate `0.08`, and 1,600 iterations).
 
-| Modèle | MAE (TND) | RMSE (TND) | R² |
+| Model | MAE (TND) | RMSE (TND) | R² |
 |---|---:|---:|---:|
-| MCO — scikit-learn | 35 868 | 44 647 | 0,9203 |
-| Gradient — implémentation NumPy | 35 878 | 44 644 | 0,9203 |
-| Baseline — moyenne du train | 128 520 | 159 806 | -0,0212 |
+| Linear Regression — scikit-learn | 35,868 | 44,647 | 0.9203 |
+| Gradient Descent — NumPy | 35,878 | 44,644 | 0.9203 |
+| Mean baseline | 128,520 | 159,806 | -0.0212 |
 
-Ces valeurs sont reproductibles avec la configuration indiquée, mais elles **ne constituent pas une mesure de précision sur des transactions immobilières réelles**. Le jeu de données a été fabriqué pour illustrer une relation essentiellement linéaire.
+These metrics describe performance on the included demonstration dataset. They should not be interpreted as verified accuracy for real property transactions.
 
-## 🗃️ Données
+## Dataset
 
-Le fichier principal est `data/tunisia_housing_SYNTHETIC.csv`. Il comprend 1 200 lignes et les colonnes suivantes :
+The included CSV file is `data/tunisia_housing_SYNTHETIC.csv`. It contains 1,200 rows and the following features:
 
-| Colonne | Description |
+| Column | Description |
 |---|---|
-| `area_m2` | Surface en mètres carrés |
-| `bedrooms` | Nombre de chambres |
-| `bathrooms` | Nombre de salles de bain |
-| `age_years` | Âge du logement, en années |
-| `floor` | Étage |
-| `distance_center_km` | Distance au centre, en kilomètres |
-| `city` | Ville (catégorielle) |
-| `property_type` | Type de bien |
-| `parking` | Présence d'un parking |
-| `elevator` | Présence d'un ascenseur |
-| `price_tnd` | **Cible à prédire**, en dinars tunisiens |
+| `area_m2` | Property area in square meters |
+| `bedrooms` | Number of bedrooms |
+| `bathrooms` | Number of bathrooms |
+| `age_years` | Property age in years |
+| `floor` | Floor number |
+| `distance_center_km` | Distance to city center in kilometers |
+| `city` | City category |
+| `property_type` | Property type |
+| `parking` | Parking availability |
+| `elevator` | Elevator availability |
+| `price_tnd` | Target property price in Tunisian dinars |
 
-Le dictionnaire complet, les contraintes d'import et un exemple de ligne sont disponibles dans [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md).
+See [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) for the full schema and CSV import requirements.
 
-### Régénérer les données
+### Generate a new demonstration dataset
 
 ```bash
 python -m scripts.generate_dataset --rows 1200 --seed 2026
 ```
 
-## 🖥️ Commandes utiles
+## Useful Commands
 
-**Réentraîner les modèles et générer les métriques :**
+**Train the models and generate metrics:**
 
 ```bash
 python -m scripts.train
 ```
 
-Cette commande met à jour `artifacts/metrics.json` et génère localement `artifacts/model.joblib`.
+This updates `artifacts/metrics.json` and creates `artifacts/model.joblib`.
 
-**Effectuer des prédictions sur un CSV sans colonne cible :**
+**Generate predictions from a CSV file:**
 
 ```bash
 python -m scripts.predict \
@@ -223,20 +212,18 @@ python -m scripts.predict \
   --output artifacts/predictions.csv
 ```
 
-Lancer d'abord `python -m scripts.train` pour créer le modèle. Pour des raisons de sécurité, ne jamais charger un fichier `.joblib` provenant d'une source non fiable : ce format de sérialisation peut exécuter du code lors du chargement.
+Run the training command first to create the model file. Only load `.joblib` files from trusted sources.
 
-## 🧪 Tests
+## Tests
 
-Installer les dépendances de développement et exécuter :
+Install the development dependencies and run:
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-**État vérifié lors de la préparation du dépôt : 19 tests réussis.**
-
-## 📁 Structure du dépôt
+## Project Structure
 
 ```text
 ImmoPredict/
@@ -253,66 +240,27 @@ ImmoPredict/
 │   └── tunisia_housing_SYNTHETIC.csv
 ├── docs/
 │   ├── assets/
-│   │   ├── hero-banner.png
-│   │   ├── data-overview.png
-│   │   ├── model_results.png
-│   │   └── ml-pipeline.png
 │   ├── DATA_DICTIONARY.md
 │   ├── DEMO_RESULTS.md
-│   ├── METHODOLOGY.md
-│   ├── PRESENTATION_GUIDE.md
-│   └── SUBMISSION_CHECKLIST.md
+│   └── METHODOLOGY.md
 ├── immopredict/
-│   ├── charts.py
-│   ├── config.py
-│   ├── data.py
-│   └── model.py
 ├── scripts/
-│   ├── generate_dataset.py
-│   ├── predict.py
-│   └── train.py
 ├── tests/
 ├── .gitignore
 ├── LICENSE
 ├── Makefile
 ├── requirements.txt
-├── requirements-dev.txt
-├── run_linux_mac.sh
-├── run_windows.bat
-└── README.md
+└── requirements-dev.txt
 ```
 
-## ⚠️ Limites et améliorations possibles
+## Limitations
 
-- Le jeu de démonstration est entièrement synthétique : une validation externe sur des transactions réelles serait indispensable avant toute conclusion sur un marché.
-- Un score R² élevé sur des données simulées ne prouve pas que le modèle saura estimer un logement réel.
-- Une corrélation ou un coefficient de régression ne démontre pas une relation causale.
-- Une régression linéaire peut produire des valeurs théoriques négatives ou peu plausibles hors du domaine d'entraînement.
-- Des extensions possibles : collecte documentée de données réelles, validation croisée, validation temporelle, analyse des erreurs par sous-groupes et comparaison avec d'autres algorithmes vus en cours.
+- Model performance depends on the quality and representativeness of the input dataset.
+- A high R² score on demonstration data does not establish accuracy on real property transactions.
+- Correlation and regression coefficients do not prove causation.
+- Linear regression may produce implausible estimates outside the range of the training data.
+- Further work could include verified market data, cross-validation, temporal validation, and comparisons with additional regression algorithms.
 
-## 🎓 Références pédagogiques
+## License
 
-- L. Ben Romdhane, *Modèles de Régression*, cours de Data Mining 3DNI, chapitre 3.
-- L. Ben Romdhane, *Prétraitement des données*, cours de Data Mining 3DNI, chapitre 2.
-- Énoncé du mini-projet Data Mining 3DNI 2026 fourni pour le projet.
-
-## 👥 Équipe
-
-À compléter avant le dépôt GitHub :
-
-| Étudiant(e) | Classe |
-|---|---|
-| `[Nom Prénom 1]` | `3DNI` |
-| `[Nom Prénom 2]` | `3DNI` |
-| `[Nom Prénom 3 — facultatif]` | `3DNI` |
-
-## 📬 Préparation du rendu
-
-Avant la remise, compléter les noms et prénoms de l'équipe, vérifier le dépôt public et ajouter son URL réelle. L'énoncé demande un groupe de **3 étudiants maximum** et un email contenant les noms, la classe, le titre du sujet et le lien GitHub.
-
-**Échéance indiquée dans l'énoncé : 12 décembre 2026 à 23 h 59.**  
-Adresse de remise : `yassine-net@hotmail.fr`.
-
-## 📄 Licence
-
-Ce projet est distribué sous licence [MIT](LICENSE).
+This project is distributed under the [MIT License](LICENSE).
